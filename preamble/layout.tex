@@ -36,8 +36,7 @@
 
 % پاصفحه
 \fancyfoot[C]{%
-	\vspace{2pt}%
-	{\textcolor{LightGray}{\rule{3cm}{0.3pt}}}\\[-3pt]%
+	\vspace{-5pt}%
 	{\textcolor{MediumGray}{\footnotesize نظارت بین‌المللی بر گذار دموکراتیک ایران}}%
 }
 
@@ -72,7 +71,7 @@
 % --- فصل ---
 \titleformat{\chapter}[display]
 {\normalfont\huge\bfseries}
-{\textcolor{MainPurple!30}{\fontsize{60}{60}\selectfont\thechapter}}
+{\textcolor{MainPurple!30}{\fontsize{48}{48}\selectfont\thechapter}}
 {20pt}
 {\color{MainPurple}\Huge}
 [\vspace{-10pt}\textcolor{MainPurple!20}{\rule{\textwidth}{2pt}}]
@@ -112,6 +111,19 @@
 
 \titlespacing*{\subsubsection}
 {0pt}{12pt}{6pt}
+
+% ============================================================
+% اصلاح صفحات خالی بین فصول
+% ============================================================
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
+  \hbox{}
+  \thispagestyle{empty}
+  \newpage
+  \if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+
+% --- پایان فایل ---
 
 % --- پاراگراف ---
 \titleformat{\paragraph}[runin]

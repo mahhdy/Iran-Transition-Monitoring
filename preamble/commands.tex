@@ -35,22 +35,22 @@
 \newcommand{\starrating}[1]{%
 	\ifcase#1\relax
 	% 0 ستاره
-	\textcolor{LightGray}{☆☆☆☆☆}%
+	\textcolor{LightGray}{\faStar[regular]\faStar[regular]\faStar[regular]\faStar[regular]\faStar[regular]}%
 	\or
 	% 1 ستاره
-	\textcolor{MainYellow}{★}\textcolor{LightGray}{☆☆☆☆}%
+	\textcolor{MainYellow}{\faStar}\textcolor{LightGray}{\faStar[regular]\faStar[regular]\faStar[regular]\faStar[regular]}%
 	\or
 	% 2 ستاره
-	\textcolor{MainYellow}{★★}\textcolor{LightGray}{☆☆☆}%
+	\textcolor{MainYellow}{\faStar\faStar}\textcolor{LightGray}{\faStar[regular]\faStar[regular]\faStar[regular]}%
 	\or
 	% 3 ستاره
-	\textcolor{MainYellow}{★★★}\textcolor{LightGray}{☆☆}%
+	\textcolor{MainYellow}{\faStar\faStar\faStar}\textcolor{LightGray}{\faStar[regular]\faStar[regular]}%
 	\or
 	% 4 ستاره
-	\textcolor{MainYellow}{★★★★}\textcolor{LightGray}{☆}%
+	\textcolor{MainYellow}{\faStar\faStar\faStar\faStar}\textcolor{LightGray}{\faStar[regular]}%
 	\or
 	% 5 ستاره
-	\textcolor{MainYellow}{★★★★★}%
+	\textcolor{MainYellow}{\faStar\faStar\faStar\faStar\faStar}%
 	\fi
 }
 
@@ -99,6 +99,23 @@
 \newcommand{\xmark}{\textcolor{MainRed}{\ding{55}}}
 \newcommand{\qmark}{\textcolor{MainOrange}{\ding{73}}}
 
+% ============================================================
+% تنظیمات minitoc اختیاری
+% ============================================================
+\newbool{showminitoc}
+\booltrue{showminitoc} % پیش‌فرض فعال
+
+\newcommand{\optionalminitoc}{%
+	\ifbool{showminitoc}{%
+		\minitoc%
+	}{}%
+}
+
+\newcommand{\mtcfix}{%
+	\adjustmtc%
+}
+
+
 % --- سطح ریسک ---
 \newcommand{\riskhigh}{\textcolor{MainRed}{\faArrowUp\ بالا}}
 \newcommand{\riskmedium}{\textcolor{MainOrange}{\faMinus\ متوسط}}
@@ -135,67 +152,70 @@
 		(current page.south west) rectangle 
 		(current page.north east);
 		
-		% نوار بالایی
+		% نوار بالایی (گسترش یافته به ۸ سانتی‌متر)
 		\fill[#3] 
-		([yshift=-4cm]current page.north west) rectangle 
+		([yshift=-8.0cm]current page.north west) rectangle 
 		(current page.north east);
 		
 		% شماره فصل بزرگ
 		\node[
 		anchor=north east,
-		font=\fontsize{100}{100}\selectfont\bfseries,
+		font=\fontsize{120}{120}\selectfont\bfseries,
 		text=#3!20
-		] at ([xshift=-1cm, yshift=-0.3cm]current page.north east) 
-		{#1};
+		] at ([xshift=-1cm, yshift=-0.5cm]current page.north east) 
+		{\rl{#1}};
 		
 		% «فصل»
 		\node[
 		anchor=north west,
 		font=\Large,
 		text=white!90
-		] at ([xshift=2cm, yshift=-1cm]current page.north west) 
-		{فصل};
+		] at ([xshift=2cm, yshift=-1.5cm]current page.north west) 
+		{\rl{فصل}};
 		
 		% عنوان فصل
 		\node[
 		anchor=north west,
-		font=\fontsize{24}{30}\selectfont\bfseries,
+		font=\fontsize{28}{34}\selectfont\bfseries,
 		text=white,
-		text width=13cm,
+		text width=14cm,
 		align=right
-		] at ([xshift=2cm, yshift=-2cm]current page.north west) 
-		{#2};
+		] at ([xshift=2cm, yshift=-3cm]current page.north west) 
+		{\rl{#2}};
 		
 		% خط تزئینی
-		\draw[white, line width=1.5pt] 
-		([yshift=-4.2cm, xshift=2cm]current page.north west) -- 
-		([yshift=-4.2cm, xshift=7cm]current page.north west);
+		\draw[white, line width=2pt] 
+		([yshift=-6.2cm, xshift=2cm]current page.north west) -- 
+		([yshift=-6.2cm, xshift=8cm]current page.north west);
 		
 		% نقل‌قول
 		\node[
 		anchor=center,
-		text width=12cm,
+		text width=13cm,
 		align=center,
 		font=\large,
 		text=#3!70!black
 		] at ([yshift=0.5cm]current page.center) 
-		{«#4»};
+		{\rl{«#4»}};
 		
 		% منبع نقل‌قول
 		\node[
 		anchor=center,
-		font=\normalsize,
+		font=\normalsize\itshape,
 		text=#3!50!black
 		] at ([yshift=-1.5cm]current page.center) 
-		{— #5};
+		{\rl{— #5}};
 		
 		% نوار پایینی
 		\fill[#3!50] 
 		(current page.south west) rectangle 
 		([yshift=0.4cm]current page.south east);
-		
+		\node[text=white, font=\small] at ([yshift=0.75cm]current page.south) 
+		{\rl{نظارت بین‌المللی بر گذار دموکراتیک ایران}};
 	\end{tikzpicture}
 	\clearpage
+	\thispagestyle{empty}
+	\cleardoublepage
 }
 
 % --- نسخه ساده‌تر برای تست ---
@@ -236,12 +256,15 @@
 		\vspace{6pt}
 		\textcolor{LightGray}{\rule{0.35\textwidth}{0.4pt}}%
 		\hspace{6pt}%
-		\textcolor{MainPurple}{◆}%
+		\textcolor{MainPurple}{\faGem}%
 		\hspace{6pt}%
 		\textcolor{LightGray}{\rule{0.35\textwidth}{0.4pt}}
 		\vspace{6pt}
 	\end{center}
 }
+
+% --- فرمت اعداد ---
+\newcommand{\N}[1]{\mbox{\rl{#1}}}
 
 % --- پایان فصل ---
 \newcommand{\chapterend}{%

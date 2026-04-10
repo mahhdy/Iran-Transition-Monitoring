@@ -5,70 +5,66 @@
 \begin{titlepage}
 \begin{tikzpicture}[remember picture, overlay]
 
-    % پس‌زمینه
+    % پس‌زمینه سفید با افکت تزئینی ملایم
     \fill[white] (current page.south west) rectangle (current page.north east);
     
-    % نوار بنفش بالا
+    % نوار بنفش بالا (گسترش یافته برای جلوه بیشتر)
     \fill[MainPurple] 
         (current page.north west) rectangle 
-        ([yshift=-6cm]current page.north east);
+        ([yshift=-8cm]current page.north east);
     
     % نوار نازک طلایی
     \fill[HighlightGold] 
-        ([yshift=-6cm]current page.north west) rectangle 
-        ([yshift=-6.3cm]current page.north east);
+        ([yshift=-8cm]current page.north west) rectangle 
+        ([yshift=-8.4cm]current page.north east);
     
     % عنوان اصلی
     \node[
         anchor=center,
-        font=\fontsize{26}{32}\selectfont\bfseries,
+        font=\fontsize{32}{40}\selectfont\bfseries,
         text=white,
-        text width=15cm,
+        text width=16cm,
         align=center
-    ] at ([yshift=-2.5cm]current page.north) {
+    ] at ([yshift=-3.5cm]current page.north) {
             \rl{نظارت بین‌المللی بر گذار دموکراتیک ایران}
-
     };
     
     % زیرعنوان
     \node[
         anchor=center,
-        font=\fontsize{18}{22}\selectfont,
-        text=white!85,
+        font=\fontsize{20}{26}\selectfont,
+        text=white!90,
         text width=14cm,
         align=center
-    ] at ([yshift=-4.5cm]current page.north) {
+    ] at ([yshift=-6cm]current page.north) {
             \rl{ابعاد، انتخاب‌ها و انتظارات}
-
     };
     
-    % خط تزئینی وسط
-    \draw[MainPurple!30, line width=0.5pt] 
-        ([yshift=2cm, xshift=3cm]current page.center) -- 
-        ([yshift=2cm, xshift=-3cm]current page.center);
-    \node[text=MainPurple!50] at ([yshift=2cm]current page.center) {◆};
+    % المان تزئینی مرکزی
+    \node[draw=MainPurple!20, fill=white, line width=1pt, circle, minimum size=3.5cm] at (current page.center) {};
+    \node[text=MainPurple] at (current page.center) {\fontsize{40}{40}\selectfont ◆};
     
     % عنوان انگلیسی
     \node[
         anchor=center,
-        font=\large,
-        text=MainPurple!70
-    ] at ([yshift=0.5cm]current page.center) {
+        font=\Large\bfseries,
+        text=MainPurple!80
+    ] at ([yshift=2.5cm]current page.center) {
         \lr{International Monitoring of Iran's Democratic Transition}
     };
     
     \node[
         anchor=center,
-        font=\normalsize,
-        text=MainPurple!50
-    ] at ([yshift=-0.5cm]current page.center) {
+        font=\large,
+        text=MainPurple!60
+    ] at ([yshift=1.8cm]current page.center) {
         \lr{Dimensions, Choices, and Expectations}
     };
     
     % نام نویسنده
     \node[
         anchor=center,
-        font=\LARGE\bfseries,
+        font=\fontsize{24}{30}\selectfont\bfseries,
         text=DarkGray
     ] at ([yshift=-2.5cm]current page.center) {
             \rl{مهدی سالم}
@@ -76,7 +72,7 @@
     
     \node[
         anchor=center,
-        font=\large,
+        font=\Large,
         text=MediumGray
     ] at ([yshift=-3.5cm]current page.center) {
         \lr{Mehdi Salem}
@@ -87,27 +83,26 @@
         anchor=center,
         font=\large,
         text=MediumGray
-    ] at ([yshift=-5cm]current page.center) {
+    ] at ([yshift=-5.5cm]current page.center) {
             \rl{زمستان ۱۴۰۴ — فوریه ۲۰۲۶}
-
     };
     
     % نوار پایین
     \fill[MainPurple] 
         (current page.south west) rectangle 
-        ([yshift=1.5cm]current page.south east);
+        ([yshift=2cm]current page.south east);
     
     \fill[HighlightGold] 
-        ([yshift=1.5cm]current page.south west) rectangle 
-        ([yshift=1.8cm]current page.south east);
+        ([yshift=2cm]current page.south west) rectangle 
+        ([yshift=2.3cm]current page.south east);
     
     % متن پایین
     \node[
         anchor=center,
-        font=\small,
-        text=white!80
-    ] at ([yshift=0.75cm]current page.south) {
-        \rl{نسخه‌ی اول — برای بازبینی و نقد}
+        font=\normalsize,
+        text=white!90
+    ] at ([yshift=1cm]current page.south) {
+        \rl{نسخه‌ی اول — برای بازبینی نخبگان و نقد تخصصی}
     };
 
 \end{tikzpicture}

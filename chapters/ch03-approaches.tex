@@ -18,7 +18,8 @@
 \chapter{رویکردها، ساختارها و محدوده‌های نظارت: 
 تحلیل مقایسه‌ای}
 \label{ch:approaches}
-\minitoc
+\mtcfix
+\optionalminitoc
 
 % ---- خلاصه‌ی اجرایی فصل ----
 \begin{executivesummary}
@@ -45,89 +46,112 @@
 
 \begin{figure}[htbp]
     \centering
+    \begin{LTR}
+    \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}[
-        scale=0.95,
+        every node/.style={transform shape},
         model/.style={
             draw, rounded corners=3pt,
-            minimum height=1.8cm, minimum width=2.6cm,
-            align=center, font=\footnotesize\bfseries,
-            drop shadow={shadow xshift=0.5mm, 
-            shadow yshift=-0.5mm, opacity=0.3}
+            minimum height=2cm,
+            minimum width=2.6cm,
+            text width=2.4cm,
+            align=center,
+            font=\footnotesize\bfseries,
+            drop shadow={shadow xshift=0.5mm,
+                         shadow yshift=-0.5mm,
+                         opacity=0.3}
         }
     ]
-    
-    % فلش طیف
-    \draw[ultra thick, -{Stealth[length=4mm]}, 
-        gray!60] (-1, -1.5) -- (15, -1.5);
-    
-    % برچسب‌های طیف
-    \node[font=\small\bfseries, MainGreen] 
-        at (0, -2.2) {حداقلی};
-    \node[font=\small\bfseries, MainRed] 
-        at (14, -2.2) {حداکثری};
-    
-    \node[font=\tiny, MediumGray] 
-        at (0, -2.7) {تهاجم کم به حاکمیت};
-    \node[font=\tiny, MediumGray] 
-        at (14, -2.7) {تهاجم زیاد به حاکمیت};
-    
-    % مدل‌ها
-    \node[model, fill=GreenBG, draw=MainGreen] 
-        (m1) at (0.5, 0.5) {
-        مدل ۱\\[2pt]
-        \footnotesize نظارت\\انتخاباتی\\محدود
-    };
-    
-    \node[model, fill=GreenBG, draw=MainGreen!70] 
-        (m2) at (3.3, 0.5) {
-        مدل ۲\\[2pt]
-        \footnotesize نظارت\\مشورتی\\و فنی
-    };
-    
-    \node[model, fill=BlueBG, draw=MainBlue] 
-        (m3) at (6.1, 0.5) {
-        مدل ۳\\[2pt]
-        \footnotesize نظارت\\ساختاری\\و نهادی
-    };
-    
-    \node[model, fill=OrangeBG, draw=MainOrange] 
-        (m4) at (8.9, 0.5) {
-        مدل ۴\\[2pt]
-        \footnotesize نظارت\\اجرایی\\و تضمینی
-    };
-    
-    \node[model, fill=RedBG, draw=MainRed] 
-        (m5) at (11.7, 0.5) {
-        مدل ۵\\[2pt]
-        \footnotesize مدیریت\\بین‌المللی\\مستقیم
-    };
-    
-    % مدل ۶ پیشنهادی
-    \node[model, fill=PurpleBG, draw=MainPurple, 
-        line width=1.5pt] 
-        (m6) at (7.5, 3.2) {
-        مدل ۶\\[2pt]
-        \footnotesize ترکیبی\\تطبیقی\\(پیشنهادی)
-    };
-    
-    % فلش‌های مدل ۶
-    \draw[MainPurple, thick, dashed, ->] 
+
+    %% ——— فلش طیف ———
+    \draw[ultra thick, -{Stealth[length=4mm]}, gray!60]
+        (-1.5, -1.8) -- (16.5, -1.8);
+
+    %% ——— برچسب‌های دو سر طیف ———
+    \node[font=\small\bfseries, MainGreen]
+        at (0, -2.6) {\rl{حداقلی}};
+    \node[font=\small\bfseries, MainRed]
+        at (15, -2.6) {\rl{حداکثری}};
+
+    \node[font=\tiny, MediumGray]
+        at (0, -3.2) {\rl{تهاجم کم به حاکمیت}};
+    \node[font=\tiny, MediumGray]
+        at (15, -3.2) {\rl{تهاجم زیاد به حاکمیت}};
+
+    %% ——— پنج مدل — فاصله‌ی یکنواخت ۳٫۷۵ ———
+    \node[model, fill=GreenBG, draw=MainGreen]
+        (m1) at (0, 0.5) {
+            \rl{مدل ۱}\\[2pt]
+            \rl{\footnotesize نظارت}\\
+            \rl{\footnotesize انتخاباتی}\\
+            \rl{\footnotesize محدود}
+        };
+
+    \node[model, fill=GreenBG, draw=MainGreen!70]
+        (m2) at (3.75, 0.5) {
+            \rl{مدل ۲}\\[2pt]
+            \rl{\footnotesize نظارت}\\
+            \rl{\footnotesize مشورتی}\\
+            \rl{\footnotesize و فنی}
+        };
+
+    \node[model, fill=BlueBG, draw=MainBlue]
+        (m3) at (7.5, 0.5) {
+            \rl{مدل ۳}\\[2pt]
+            \rl{\footnotesize نظارت}\\
+            \rl{\footnotesize ساختاری}\\
+            \rl{\footnotesize و نهادی}
+        };
+
+    \node[model, fill=OrangeBG, draw=MainOrange]
+        (m4) at (11.25, 0.5) {
+            \rl{مدل ۴}\\[2pt]
+            \rl{\footnotesize نظارت}\\
+            \rl{\footnotesize اجرایی}\\
+            \rl{\footnotesize و تضمینی}
+        };
+
+    \node[model, fill=RedBG, draw=MainRed]
+        (m5) at (15, 0.5) {
+            \rl{مدل ۵}\\[2pt]
+            \rl{\footnotesize مدیریت}\\
+            \rl{\footnotesize بین‌المللی}\\
+            \rl{\footnotesize مستقیم}
+        };
+
+    %% ——— مدل ۶ پیشنهادی — بالای مدل ۳ ———
+    \node[model,
+          fill=PurpleBG, draw=MainPurple,
+          line width=1.5pt]
+        (m6) at (7.5, 3.8) {
+            \rl{مدل ۶}\\[2pt]
+            \rl{\footnotesize ترکیبی}\\
+            \rl{\footnotesize تطبیقی}\\
+            \rl{\footnotesize (پیشنهادی)}
+        };
+
+    %% ——— فلش‌های بنفش از مدل ۶ ———
+    \draw[MainPurple, thick, dashed, ->]
         (m6.south west) -- (m2.north east);
-    \draw[MainPurple, thick, dashed, ->] 
-        (m6.south) -- (m3.north);
-    \draw[MainPurple, thick, dashed, ->] 
+    \draw[MainPurple, thick, dashed, ->]
+        (m6.south)      -- (m3.north);
+    \draw[MainPurple, thick, dashed, ->]
         (m6.south east) -- (m4.north west);
-    
-    % برچسب مدل ۶
-    \node[font=\tiny\itshape, MainPurple, 
-        text width=4cm, align=center] 
-        at (7.5, 4.3) {
-        ترکیب عناصر مدل‌های ۲، ۳ و ۴\\
-        با فازبندی مرحله‌ای
-    };
-    
-    \end{tikzpicture}
-    \caption{طیف مدل‌های نظارت بین‌المللی 
+
+    %% ——— برچسب توضیحی بالای مدل ۶ ———
+    \node[font=\tiny\itshape,
+          MainPurple,
+          text width=6cm,
+          align=center]
+        at (7.5, 5.5) {
+            \rl{ترکیب عناصر مدل‌های ۲، ۳ و ۴}\\
+            \rl{با فازبندی مرحله‌ای}
+        };
+
+    \end{tikzpicture}%
+    }% end resizebox
+    \end{LTR}
+    \caption{طیف مدل‌های نظارت بین‌المللی
     و جایگاه مدل ترکیبی پیشنهادی}
     \label{fig:monitoring-spectrum}
 \end{figure}
@@ -184,31 +208,31 @@
         \lr{OSCE/ODIHR} &
         معتبرترین نهاد نظارت انتخاباتی اروپا، 
         استانداردهای دقیق &
-        ۴۰۰+ &
+        ۴۰۰+&
         \starrating{5} \\
         \altrow
         
         \lr{EU EOM} &
         مأموریت‌های نظارت انتخاباتی اتحادیه 
         اروپا در خارج از اروپا &
-        ۱۵۰+ &
+        ۱۵۰+&
         \starrating{4} \\
         
         \lr{Carter Center} &
         نظارت انتخاباتی مستقل، 
         ۳۹ کشور &
-        ۱۱۰+ &
+        ۱۱۰+&
         \starrating{5} \\
         \altrow
         
         \lr{Commonwealth} &
         نظارت در کشورهای مشترک‌المنافع &
-        ۱۵۰+ &
+        ۱۵۰+&
         \starrating{3} \\
         
         \lr{African Union} &
         نظارت در آفریقا &
-        ۱۰۰+ &
+        ۱۰۰+&
         \starrating{3} \\
         
         \bottomrule
@@ -217,13 +241,15 @@
 
 \subsection{تحلیل قوت‌ها و ضعف‌ها}
 
+قوت‌ها و ضعف‌های مدل ۱ در ماتریس زیر به شکل خلاصه ارائه شده است. \\
+% ---- SWOT مدل ۱ — بازنویسی با minipage درون سلول‌ها ----
 \begin{table}[htbp]
     \centering
     \caption{تحلیل \lr{SWOT} مدل ۱: 
     نظارت انتخاباتی محدود}
     \label{tab:model1-swot}
     \begin{tabularx}{\textwidth}{
-        C{0.5cm} X X
+        C{0.8cm} X X
     }
         \toprule
         \headerrow
@@ -231,64 +257,77 @@
         \midrule
         
         \rotatebox{90}{\footnotesize\bfseries درونی} &
-        \cellgreen{
-        \textbf{قوت‌ها:}\\
-        • کم‌هزینه (\$۵-۲۰M)\\
+        \cellcolor{GreenBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{قوت‌ها:}\\[2pt]
+        • کم‌هزینه (\lr{5-20 م.د})\\
         • کم‌تنش با حاکمیت\\
         • تجربه‌ی فراوان جهانی\\
         • استقرار سریع\\
         • استانداردهای شفاف
-        } &
-        \cellred{
-        \textbf{ضعف‌ها:}\\
+        \vspace{2pt}
+        \end{minipage}
+        &
+        \cellcolor{RedBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{ضعف‌ها:}\\[2pt]
         • سطحی و ناکافی\\
         • فاقد نظارت ساختاری\\
         • قابل دور زدن\\
         • فقط روز انتخابات\\
         • بدون پی‌گیری
-        } \\
-        \altrow
+        \vspace{2pt}
+        \end{minipage}
+        \\
+        \midrule
         
         \rotatebox{90}{\footnotesize\bfseries بیرونی} &
-        \cellgreen{
-        \textbf{فرصت‌ها:}\\
+        \cellcolor{GreenBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{فرصت‌ها:}\\[2pt]
         • نقطه‌ی شروع خوب\\
         • مشروعیت‌بخشی اولیه\\
         • پذیرش عمومی بالا
-        } &
-        \cellred{
-        \textbf{تهدیدها:}\\
+        \vspace{2pt}
+        \end{minipage}
+        &
+        \cellcolor{RedBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{تهدیدها:}\\[2pt]
         • مشروعیت‌بخشی کاذب\\
         • توهم دموکراسی\\
         • مصادره توسط اقتدارگرایان
-        } \\
+        \vspace{2pt}
+        \end{minipage}
+        \\
         
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{نیروی انسانی و هزینه}
+از نظر نیروی انسانی مورد نیاز، تخصص‌ها و هزینه‌ها موارد زیر قابل ذکر است: 
 
 \begin{table}[htbp]
     \centering
     \caption{نیازمندی‌های عملیاتی مدل ۱}
     \label{tab:model1-operations}
-    \begin{tabularx}{\textwidth}{L{3.5cm} X}
+    \begin{tabularx}{\textwidth}{L{6cm} X}
         \toprule
         \headerrow
         \textbf{عنصر} & \textbf{تخمین} \\
         \midrule
-        ناظران بلندمدت (\lr{LTO}) & 
-        ۵۰-۱۰۰ نفر (۲ ماه قبل) \\
+        ناظران بلندمدت (\lr{LTO}) &۵۰–۱۰۰نفر (۲ ماه قبل) \\
         \altrow
-        ناظران کوتاه‌مدت (\lr{STO}) & 
-        ۵۰۰-۲,۰۰۰ نفر (۱ هفته) \\
-        تیم هسته‌ای (\lr{Core Team}) & 
-        ۱۵-۳۰ نفر \\
+        ناظران کوتاه‌مدت (\lr{STO}) &۵۰۰–۲,۰۰۰نفر (۱ هفته) \\
+        تیم هسته‌ای (\lr{Core Team}) &۱۵–۳۰نفر \\
         \altrow
-        مدت استقرار & ۱-۳ ماه \\
-        بودجه‌ی تخمینی & 
-        \$۵-۲۰ میلیون \\
+        مدت استقرار &۱–۳ماه \\
+        بودجه‌ی تخمینی &۵–۲۰میلیون دلار \\
         \altrow
         نهادهای پشتیبان & 
         \lr{OSCE, EU, Carter Center} \\
@@ -365,7 +404,7 @@
     \label{tab:advisory-bodies}
     \tablefontsize
     \begin{tabularx}{\textwidth}{
-        L{2.5cm} X L{3cm}
+        L{4cm} X L{2.7cm}
     }
         \toprule
         \headerrow
@@ -386,11 +425,10 @@
         دموکراسی‌سنجی &
         تونس، مصر، نپال \\
         
-        \lr{Venice Commission}\newline
-        (شورای اروپا) &
+        \lr{Venice Commission} (شورای اروپا) &
         حقوق اساسی، 
         قانون اساسی تطبیقی &
-        ۶۰+ کشور \\
+        ۶۰+کشور \\
         \altrow
         
         \lr{IFES} &
@@ -401,7 +439,7 @@
         \lr{ICTJ} &
         عدالت انتقالی، 
         کمیسیون حقیقت &
-        ۳۰+ کشور \\
+        ۳۰+کشور \\
         
         \bottomrule
     \end{tabularx}
@@ -409,13 +447,14 @@
 
 \subsection{تحلیل قوت‌ها و ضعف‌ها}
 
+% ---- SWOT مدل ۲ — بازنویسی با minipage ----
 \begin{table}[htbp]
     \centering
     \caption{تحلیل \lr{SWOT} مدل ۲: 
     نظارت مشورتی و فنی}
     \label{tab:model2-swot}
     \begin{tabularx}{\textwidth}{
-        C{0.5cm} X X
+        C{0.8cm} X X
     }
         \toprule
         \headerrow
@@ -423,44 +462,60 @@
         \midrule
         
         \rotatebox{90}{\footnotesize\bfseries درونی} &
-        \cellgreen{
-        \textbf{قوت‌ها:}\\
+        \cellcolor{GreenBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{قوت‌ها:}\\[2pt]
         • ظرفیت‌سازی واقعی\\
         • انتقال دانش بین‌المللی\\
         • پذیرش بالای داخلی\\
         • حفظ مالکیت ملی\\
         • هزینه‌ی متوسط
-        } &
-        \cellred{
-        \textbf{ضعف‌ها:}\\
+        \vspace{2pt}
+        \end{minipage}
+        &
+        \cellcolor{RedBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{ضعف‌ها:}\\[2pt]
         • فاقد قدرت اجرایی\\
         • وابسته به حسن نیت\\
         • توصیه‌ها قابل نادیده‌گیری\\
         • سرعت کم\\
         • بدون ضمانت اجرا
-        } \\
-        \altrow
+        \vspace{2pt}
+        \end{minipage}
+        \\
+        \midrule
         
         \rotatebox{90}{\footnotesize\bfseries بیرونی} &
-        \cellgreen{
-        \textbf{فرصت‌ها:}\\
+        \cellcolor{GreenBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{فرصت‌ها:}\\[2pt]
         • ساخت ظرفیت بلندمدت\\
         • ایجاد شبکه‌ی متخصصان\\
         • مقبولیت بین‌المللی
-        } &
-        \cellred{
-        \textbf{تهدیدها:}\\
-        • نادیده‌گرفتن توسط بازیگران\\
+        \vspace{2pt}
+        \end{minipage}
+        &
+        \cellcolor{RedBG}%
+        \begin{minipage}[t]{\linewidth}
+        \vspace{2pt}
+        \textbf{تهدیدها:}\\[2pt]
+        • نادیده‌گرفتن توسط بازیگران
         قدرتمند داخلی\\
         • سوءاستفاده‌ی نمایشی\\
         • فرسایش در طول زمان
-        } \\
+        \vspace{2pt}
+        \end{minipage}
+        \\
         
         \bottomrule
     \end{tabularx}
 \end{table}
 
-\subsection{نمونه‌ی تاریخی: تونس ۲۰۱۱-۲۰۱۴}
+\subsection{نمونه‌ی تاریخی: تونس۲۰۱۱–۲۰۱۴}
 
 \begin{casestudy}{نظارت مشورتی در تونس}
 پس از انقلاب یاسمین (۲۰۱۱)، تونس از 
@@ -525,7 +580,7 @@
 اروپای شرقی و مسیر الحاق به اتحادیه‌ی اروپا}
 
 \begin{casestudy}{نظارت ساختاری اتحادیه‌ی اروپا 
-بر اروپای شرقی (۱۹۹۰-۲۰۰۴)}
+بر اروپای شرقی (۱۹۹۰–۲۰۰۴)}
 پس از فروپاشی شوروی، کشورهای اروپای شرقی 
 (لهستان، چک، مجارستان، استونی و...) برای 
 الحاق به اتحادیه‌ی اروپا باید «معیارهای 
@@ -542,18 +597,18 @@
 \lr{EU} هر سال «گزارش پیشرفت» هر کشور را 
 منتشر می‌کرد. پیشرفت → نزدیکی به عضویت؛ 
 عقب‌گرد → تعویق. 
-\emphgreen{این مشوق (عضویت در EU) 
+\emphgreen{این مشوق (عضویت در \lr{EU}) 
 قوی‌ترین اهرم نظارت ساختاری در تاریخ بود.}
 
 \vspace{4pt}
 \textbf{نتیجه:} ۱۰ کشور اروپای شرقی در 
-۲۰۰۴ و ۲۰۰۷ به EU پیوستند. 
+۲۰۰۴ و ۲۰۰۷ به \lr{EU} پیوستند. 
 اکثر آن‌ها دموکراسی‌های پایدار شدند 
 (البته مجارستان و لهستان اخیراً پس‌رفت داشته‌اند).
 
 \vspace{4pt}
 \textbf{درس برای ایران:}
-\emphblue{مشوق خارجی (عضویت در EU) 
+\emphblue{مشوق خارجی (عضویت در \lr{EU}) 
 کلید موفقیت این مدل بود. ایران چنین مشوقی 
 ندارد.} باید جایگزین‌هایی طراحی شود: 
 رفع تحریم‌ها، بسته‌ی حمایت اقتصادی، 
@@ -572,12 +627,11 @@
         \headerrow
         \textbf{عنصر} & \textbf{تخمین/توضیح} \\
         \midrule
-        نیروی انسانی & 
-        ۵۰۰-۲,۰۰۰ کارشناس بخشی \\
+        نیروی انسانی &۵۰۰–۲,۰۰۰کارشناس بخشی \\
         \altrow
-        مدت زمان & ۳-۷ سال (حداقل) \\
+        مدت زمان &۳–۷سال (حداقل) \\
         بودجه‌ی تخمینی & 
-        \$۵۰۰M - \$۲B \\
+        ۵۰۰ میلیون تا ۲ میلیارد دلار \\
         \altrow
         پیش‌نیاز اصلی & 
         اجماع داخلی + مشوق خارجی قوی \\
@@ -586,10 +640,10 @@
         \altrow
         ضعف اصلی & 
         زمان‌بر، نیاز به مشوق 
-        (ایران مشوق EU ندارد) \\
+        (ایران مشوق \lr{EU} ندارد) \\
         تناسب با ایران & 
-        \cellblue{\textbf{بالا — اما نیاز به 
-        طراحی مشوق جایگزین}} \\
+        \cellcolor{BlueBG}\textbf{بالا — اما نیاز به 
+        طراحی مشوق جایگزین} \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -643,7 +697,7 @@
     \label{tab:model4-examples}
     \tablefontsize
     \begin{tabularx}{\textwidth}{
-        L{2cm} C{1.5cm} X C{1.5cm}
+        L{2cm} C{1.5cm} X C{2cm}
     }
         \toprule
         \headerrow
@@ -657,35 +711,34 @@
         \lr{UNTAET} &
         مدیریت کامل اجرایی → انتقال 
         تدریجی به دولت ملی &
-        \cellgreen{نسبتاً موفق} \\
+        \cellcolor{GreenBG}{نسبتاً موفق} \\
         \altrow
         
         کوزوو &
         \lr{UNMIK} &
         مدیریت اجرایی + \lr{KFOR} 
         (نیروی نظامی) &
-        \cellorange{ناتمام} \\
+        \cellcolor{OrangeBG}{ناتمام} \\
         
         بوسنی &
         \lr{OHR} &
         نماینده‌ی عالی با قدرت 
         «بان» (حکم اجرایی) &
-        \cellorange{وابستگی} \\
+        \cellcolor{OrangeBG}{وابستگی} \\
         \altrow
         
         کامبوج &
         \lr{UNTAC} &
         مدیریت مشترک + نظارت 
         انتخاباتی &
-        \cellgreen{موفق اولیه} \\
+        \cellcolor{GreenBG}{موفق اولیه} \\
         
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \begin{lessonlearned}
-\textbf{از تجربه‌ی تیمور شرقی (\lr{UNTAET}, 
-۱۹۹۹-۲۰۰۲):}
+\textbf{از تجربه‌ی تیمور شرقی (\lr{UNTAET},۱۹۹۹–۲۰۰۲):}
 \lr{UNTAET} موفق‌ترین نمونه‌ی نظارت اجرایی 
 محسوب می‌شود. دلایل موفقیت:
 \begin{enumerate}[itemsep=2pt, font=\small]
@@ -739,7 +792,7 @@
 نشان دادن خطرات آن انجام می‌شود.
 \end{warningbox}
 
-\subsection{نمونه‌ی تاریخی: عراق (CPA, ۲۰۰۳-۲۰۰۴)}
+\subsection{نمونه‌ی تاریخی: عراق (\lr{CPA},۲۰۰۳–۲۰۰۴)}
 
 \begin{casestudy}{مدیریت مستقیم آمریکا در عراق}
 پس از سقوط صدام حسین (آوریل ۲۰۰۳)، 
@@ -763,7 +816,7 @@
 
 \vspace{4pt}
 \textbf{نتیجه:} جنگ داخلی، ظهور داعش، 
-بیش از ۵۰۰,۰۰۰ کشته، ۲+ تریلیون 
+بیش از ۵۰۰,۰۰۰ کشته، \lr{2+} تریلیون 
 دلار هزینه، و عراقی که هنوز بی‌ثبات است.
 
 \vspace{4pt}
@@ -793,13 +846,13 @@
 \end{keypoint}
 
 \subsection{فازبندی مدل ترکیبی}
-
+در این مدل پیشنهادی، نظارت در سه فاز زمانی به شرح زیر سازماندهی می‌شود:
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
         phase/.style={
             draw, rounded corners=4pt,
-            minimum height=3cm, minimum width=4.2cm,
+            minimum height=3.2cm, minimum width=4.2cm,
             align=center, font=\small,
             drop shadow={opacity=0.2}
         }
@@ -808,60 +861,60 @@
     % فاز ۱
     \node[phase, fill=RedBG, draw=MainRed] 
         (p1) at (0, 0) {
-        \textbf{\large فاز ۱}\\[4pt]
-        \textbf{تثبیت}\\[2pt]
-        ماه ۱ تا ۶\\[4pt]
+        \textbf{\large \rl{فاز ۱}}\\[4pt]
+        \textbf{\rl{تثبیت}}\\[2pt]
+        \rl{ماه ۱ تا ۶}\\[4pt]
         {\footnotesize 
-        نظارت اجرایی (مدل ۴)\\
-        بر امنیت + حقوق بشر\\
-        + انتخابات اولیه}
+        \rl{نظارت اجرایی (مدل ۴)}\\
+        \rl{بر امنیت + حقوق بشر}\\
+        \rl{+ انتخابات اولیه}}
     };
     
     % فاز ۲
     \node[phase, fill=OrangeBG, draw=MainOrange] 
         (p2) at (5.5, 0) {
-        \textbf{\large فاز ۲}\\[4pt]
-        \textbf{نهادسازی}\\[2pt]
-        ماه ۶ تا ۲۴\\[4pt]
+        \textbf{\large \rl{فاز ۲}}\\[4pt]
+        \textbf{\rl{نهادسازی}}\\[2pt]
+        \rl{ماه ۶ تا ۲۴}\\[4pt]
         {\footnotesize 
-        نظارت ساختاری (مدل ۳)\\
-        بر قانون اساسی + SSR\\
-        + عدالت انتقالی}
+        \rl{نظارت ساختاری (مدل ۳)}\\
+        \rl{بر قانون اساسی + \lr{SSR}}\\
+        \rl{+ عدالت انتقالی}}
     };
     
     % فاز ۳
     \node[phase, fill=GreenBG, draw=MainGreen] 
         (p3) at (11, 0) {
-        \textbf{\large فاز ۳}\\[4pt]
-        \textbf{تحکیم}\\[2pt]
-        ماه ۲۴ تا ۶۰\\[4pt]
+        \textbf{\large \rl{فاز ۳}}\\[4pt]
+        \textbf{\rl{تحکیم}}\\[2pt]
+        \rl{ماه ۲۴ تا ۶۰}\\[4pt]
         {\footnotesize 
-        نظارت مشورتی (مدل ۲)\\
-        بر عملکرد نهادها\\
-        + کاهش تدریجی حضور}
+        \rl{نظارت مشورتی (مدل ۲)}\\
+        \rl{بر عملکرد نهادها}\\
+        \rl{+ کاهش تدریجی حضور}}
     };
     
     % فلش‌ها
     \draw[-{Stealth}, ultra thick, MainOrange] 
         (p1) -- (p2) 
         node[midway, above, font=\tiny\bfseries] 
-        {ارزیابی};
+        {\rl{ارزیابی}};
     \draw[-{Stealth}, ultra thick, MainGreen] 
         (p2) -- (p3) 
         node[midway, above, font=\tiny\bfseries] 
-        {ارزیابی};
+        {\rl{ارزیابی}};
     
     % شدت نظارت
     \draw[ultra thick, MainRed!70, -{Stealth}] 
         (0, -2.5) -- (11, -2.5)
         node[midway, below, font=\small\bfseries] 
-        {کاهش تدریجی عمق نظارت};
+        {\rl{کاهش تدریجی عمق نظارت}};
     
     % مالکیت ملی
     \draw[ultra thick, MainGreen!70, -{Stealth}] 
-        (0, -3.3) -- (11, -3.3)
+        (0, -3.5) -- (11, -3.5)
         node[midway, below, font=\small\bfseries] 
-        {افزایش تدریجی مالکیت ملی};
+        {\rl{افزایش تدریجی مالکیت ملی}};
     
     \end{tikzpicture}
     \caption{فازبندی مدل ترکیبی-تطبیقی 
@@ -901,12 +954,11 @@
         (نفت، هسته‌ای) \\
         \altrow
         
-        نیروی انسانی &
-        ۳,۰۰۰-۵,۰۰۰ بین‌المللی + 
-        ۱۰,۰۰۰+ ناظر ایرانی \\
+        نیروی انسانی &۳,۰۰۰–۵,۰۰۰بین‌المللی + 
+        ۱۰,۰۰۰+ناظر ایرانی \\
         
         بودجه‌ی تخمینی &
-        \$۵۰۰M - \$۱B \\
+        ۵۰۰ میلیون تا ۱ میلیارد دلار \\
         \altrow
         
         اقدامات کلیدی &
@@ -952,11 +1004,10 @@
         مشوق‌های مالی (رفع تحریم مرحله‌ای) \\
         \altrow
         
-        نیروی انسانی &
-        ۱,۵۰۰-۳,۰۰۰ کارشناس بخشی \\
+        نیروی انسانی &۱,۵۰۰–۳,۰۰۰کارشناس بخشی \\
         
         بودجه‌ی تخمینی &
-        \$۸۰۰M - \$۱.۵B \\
+        ۸۰۰ میلیون تا ۱.۵ میلیارد دلار \\
         \altrow
         
         اقدامات کلیدی &
@@ -1002,11 +1053,10 @@
         سالانه، گزارش‌دهی بین‌المللی \\
         \altrow
         
-        نیروی انسانی &
-        ۲۰۰-۵۰۰ مشاور بلندمدت \\
+        نیروی انسانی &۲۰۰–۵۰۰مشاور بلندمدت \\
         
         بودجه‌ی تخمینی &
-        \$۲۰۰-۵۰۰M (کل فاز) \\
+        ۲۰۰ تا ۵۰۰ میلیون دلار (کل فاز) \\
         \altrow
         
         اقدامات کلیدی &
@@ -1066,30 +1116,30 @@
     
     % شروع
     \node[process, fill=BlueBG, draw=MainBlue] 
-        (start) {پایان فاز N};
+        (start) {\rl{پایان فاز N}};
     
     % ارزیابی
     \node[decision, below=1.5cm of start] 
-        (eval) {ارزیابی\\مستقل};
+        (eval) {\rl{ارزیابی}\\\rl{مستقل}};
     
     % سه مسیر
     \node[good, below left=1.5cm and 2cm of eval] 
-        (next) {انتقال به\\فاز N+1};
+        (next) {\rl{انتقال به}\\\rl{فاز N+1}};
     \node[mid, below=1.5cm of eval] 
-        (extend) {تمدید فاز N\\با اصلاحات};
+        (extend) {\rl{تمدید فاز N}\\\rl{با اصلاحات}};
     \node[bad, below right=1.5cm and 2cm of eval] 
-        (back) {بازگشت به\\فاز N-1};
+        (back) {\rl{بازگشت به}\\\rl{فاز N-1}};
     
     % فلش‌ها
     \draw[arr, MainGreen] (eval) -- (next)
         node[midway, above left, font=\tiny] 
-        {شاخص‌ها محقق};
+        {\rl{شاخص‌ها محقق}};
     \draw[arr, MainOrange] (eval) -- (extend)
         node[midway, right, font=\tiny] 
-        {پیشرفت جزئی};
+        {\rl{پیشرفت جزئی}};
     \draw[arr, MainRed] (eval) -- (back)
         node[midway, above right, font=\tiny] 
-        {بحران/بازگشت};
+        {\rl{بحران/بازگشت}};
     
     \draw[arr] (start) -- (eval);
     
@@ -1171,7 +1221,7 @@
 \sectiondivider
 
 % ============================================================
-\section{جدول مقایسه‌ای کلان شش مدل}
+\section{جدول مقایسه‌ی کلان شش مدل}
 \label{sec:grand-comparison}
 % ============================================================
 
@@ -1187,21 +1237,22 @@
     نظارت بین‌المللی}
     \label{tab:grand-comparison}
     \bigtablefontsize
-    \setlength{\tabcolsep}{4pt}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.3}
     \begin{tabularx}{\linewidth}{
-        L{2.5cm}
-        C{2cm} C{2cm} C{2cm} 
-        C{2cm} C{2cm} C{2.5cm}
+        L{4cm}
+        C{3cm} C{3cm} C{3cm} 
+        C{3cm} C{3cm} C{3cm}
     }
         \toprule
         \headerrow
         \textbf{معیار} & 
-        \rotsmall{\textbf{مدل ۱: انتخاباتی}} &
-        \rotsmall{\textbf{مدل ۲: مشورتی}} &
-        \rotsmall{\textbf{مدل ۳: ساختاری}} &
-        \rotsmall{\textbf{مدل ۴: اجرایی}} &
-        \rotsmall{\textbf{مدل ۵: مدیریت مستقیم}} &
-        \rotsmall{\textbf{مدل ۶: ترکیبی (پیشنهادی)}} \\
+        \textbf{مدل ۱: انتخاباتی} &
+        \textbf{مدل ۲: مشورتی} &
+        \textbf{مدل ۳: ساختاری} &
+        \textbf{مدل ۴: اجرایی} &
+        \textbf{مدل ۵: مدیریت مستقیم} &
+        \textbf{مدل ۶: ترکیبی (پیشنهادی)} \\
         \midrule
         
         عمق نظارت & 
@@ -1219,28 +1270,28 @@
         \altrow
         
         ریسک شکست & 
-        \cellred{\rating{5}} & 
-        \cellorange{\rating{4}} & 
-        \cellgreen{\rating{2}} & 
-        \cellorange{\rating{3}} & 
-        \cellred{\rating{5}} & 
-        \cellgreen{\rating{2}} \\
+        \cellcolor{RedBG}\rating{5} & 
+        \cellcolor{OrangeBG}\rating{4} & 
+        \cellcolor{GreenBG}\rating{2} & 
+        \cellcolor{OrangeBG}\rating{3} & 
+        \cellcolor{RedBG}\rating{5} & 
+        \cellcolor{GreenBG}\rating{2} \\
         
         هزینه & 
-        \$۵-۲۰M & \$۵۰-۲۰۰M & 
-        \$۵۰۰M-۲B & \$۱-۳B & 
-        \$۳-۱۰B+ & \$۲.۵-۵B \\
+        ۵ تا ۲۰ میلیون دلار & 
+        ۵۰ تا ۲۰۰ میلیون دلار & 
+        ۵۰۰ میلیون تا ۲ میلیارد دلار & 
+        ۱ تا ۳ میلیارد دلار & 
+        ۳ تا ۱۰ میلیارد دلار+ & 
+        ۲.۵ تا ۵ میلیارد دلار \\
         \altrow
         
         نیروی انسانی & 
-        ۲۰۰-۲K & ۵۰-۱۵۰ & 
-        ۵۰۰-۲K & ۲-۱۰K & 
-        ۱۰-۵۰K & ۶-۱۲K \\
+        \lr{200–2K} & \lr{50–150} & 
+        \lr{500–2K} & \lr{2–10K} & 
+        \lr{10–50K} & \lr{6–12K} \\
         
-        مدت زمان & 
-        ۱-۳ ماه & ۱-۳ سال & 
-        ۳-۷ سال & ۲-۵ سال & 
-        ۳-۱۰+ سال & ۵ سال (فازی) \\
+        مدت زمان &۱–۳ماه &۱–۳سال &۳–۷سال &۲–۵سال &۳–۱۰+سال & ۵ سال (فازی) \\
         \altrow
         
         نمونه‌ی موفق & 
@@ -1250,16 +1301,16 @@
         
         نمونه‌ی شکست & 
         میانمار ۲۰۱۰ & تونس ۲۰۲۱ & 
-        مجارستان ۲۰۱۰+ & کوزوو (وابستگی) & 
+        مجارستان ۲۰۱۰+& کوزوو (وابستگی) & 
         عراق ۲۰۰۳ & --- \\
         \altrow
         
         \textbf{تناسب با ایران} & 
-        \cellred{ناکافی} & 
-        \cellorange{جزئی} & 
-        \cellblue{بالا (بخشی)} & 
-        \cellorange{پرریسک} & 
-        \cellred{نامناسب} & 
+        \cellcolor{RedBG}ناکافی & 
+        \cellcolor{OrangeBG}جزئی & 
+        \cellcolor{BlueBG}بالا (بخشی) & 
+        \cellcolor{OrangeBG}پرریسک & 
+        \cellcolor{RedBG}نامناسب & 
         \cellcolor{PurpleBG}\textbf{بهینه} \\
         
         \bottomrule
@@ -1299,7 +1350,7 @@
     \label{tab:citizen-monitoring}
     \tablefontsize
     \begin{tabularx}{\textwidth}{
-        L{2.5cm} X L{3cm}
+        L{3cm} X L{5cm}
     }
         \toprule
         \headerrow
@@ -1383,7 +1434,7 @@
     
     \item \textbf{مدل ۳ (ساختاری)} مناسب‌ترین 
     مدل منفرد است اما نیاز به \emphblue{مشوق 
-    خارجی قوی} دارد که معادل عضویت EU 
+    خارجی قوی} دارد که معادل عضویت \lr{EU} 
     برای ایران طراحی شود.
     
     \item \textbf{مدل ۴ (اجرایی)} عناصر ضروری 

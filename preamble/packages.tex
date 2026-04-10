@@ -16,12 +16,12 @@
 \usepackage[
 a4paper,
 top=2.5cm,
-bottom=2.5cm,
+bottom=2.0cm,
 inner=2.8cm,
 outer=2.2cm,
-headheight=15pt,
+headheight=20pt,
 headsep=12pt,
-footskip=30pt,
+footskip=25pt,
 marginparwidth=1.5cm,
 marginparsep=3mm,
 includehead,
@@ -165,7 +165,6 @@ table
 	decorations.pathreplacing,
 	decorations.markings,
 	fit,
-	intersections,
 	matrix,
 	patterns,
 	positioning,
@@ -176,6 +175,11 @@ table
 	trees,
 	shadows
 }
+% ✅ رفع خطای احتمالی TikZ در محیط RTL
+\makeatletter
+\providecommand{\tikz@intersect@finish}{}
+\makeatother
+
 % ✅ استایل‌های TikZ که در فصول استفاده شده
 \tikzset{
 	% استایل‌های عمومی
@@ -345,8 +349,7 @@ pdfauthor={مهدی سالم},
 pdftitle={نظارت بین‌المللی بر گذار دموکراتیک ایران}
 ]{hyperref}
 
-\usepackage[nameinlink, capitalise]{cleveref}
-\usepackage{bookmark}
+% cleveref and bookmark moved to Main.tex after xepersian
 
 % ============================================================
 % بخش ۱۴: فهرست منابع

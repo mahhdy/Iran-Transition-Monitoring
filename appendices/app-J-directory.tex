@@ -1,7 +1,7 @@
 %══════════════════════════════════════════════════════════════
 % پیوست د: فهرست نهادها و سازمان‌های کلیدی
 % فایل: appendices/app-j-organizations.tex
-% حجم هدف: ۵-۷ صفحه
+% حجم هدف:۵-۷صفحه
 %══════════════════════════════════════════════════════════════
 
 \chapter{فهرست نهادها و سازمان‌های کلیدی}
@@ -94,7 +94,7 @@
 \bottomrule
 \endlastfoot
 
-ایالات متحده & لغو تحریم + کمک مالی + فشار & تاریخچهٔ ۱۹۵۳ + بی‌اعتمادی & \rating{5} \\
+ایالات متحده & لغو تحریم + کمک مالی + فشار & تاریخچهٔ ۱۹۵۳ +بی‌اعتمادی & \rating{5} \\
 \altrow بریتانیا & دیپلماسی + \lr{BBC} فارسی + حقوق & تاریخچهٔ استعماری & \rating{4} \\
 فرانسه & \lr{EU} + شورای امنیت + فرهنگ & -- & \rating{3} \\
 \altrow آلمان & بزرگ‌ترین شریک تجاری اروپایی & ملاحظات اقتصادی & \rating{4} \\
@@ -270,6 +270,7 @@
 
 \begin{figure}[htbp]
 \centering
+\begin{LTR}
 \begin{tikzpicture}[
   node distance=2cm,
   core/.style={
@@ -307,37 +308,37 @@
 ]
 
 % هستهٔ مرکزی
-\node[core] (iran) at (0,0) {گذار\\ایران};
+\node[core] (iran) at (0,0) {\rl{گذار}\\\rl{ایران}};
 
 % سازمان ملل (بالا)
-\node[un] (unsc) at (-3,3.5) {\lr{UNSC}\\شورای امنیت};
-\node[un] (srsg) at (0,3.5) {\lr{SRSG/UNMOIT}\\مأموریت ایران};
-\node[un] (iaea) at (3,3.5) {\lr{IAEA}\\هسته‌ای};
-\node[un] (ohchr) at (-1.5,2.3) {\lr{OHCHR}\\حقوق بشر};
-\node[un] (undp) at (1.5,2.3) {\lr{UNDP}\\توسعه};
+\node[un] (unsc) at (-3,3.5) {\lr{UNSC}\\\rl{شورای امنیت}};
+\node[un] (srsg) at (0,3.5) {\lr{SRSG/UNMOIT}\\\rl{مأموریت ایران}};
+\node[un] (iaea) at (3,3.5) {\lr{IAEA}\\\rl{هسته‌ای}};
+\node[un] (ohchr) at (-1.5,2.3) {\lr{OHCHR}\\\rl{حقوق بشر}};
+\node[un] (undp) at (1.5,2.3) {\lr{UNDP}\\\rl{توسعه}};
 
 % منطقه‌ای (چپ)
-\node[regional] (eu) at (-5,1) {\lr{EU}\\اتحادیهٔ اروپا};
-\node[regional] (osce) at (-5,-0.5) {\lr{OSCE/ODIHR}\\ناظران};
-\node[regional] (oic) at (-5,-2) {\lr{OIC}\\همکاری اسلامی};
+\node[regional] (eu) at (-5,1) {\lr{EU}\\\rl{اتحادیهٔ اروپا}};
+\node[regional] (osce) at (-5,-0.5) {\lr{OSCE/ODIHR}\\\rl{ناظران}};
+\node[regional] (oic) at (-5,-2) {\lr{OIC}\\\rl{همکاری اسلامی}};
 
 % دولت‌ها (راست)
-\node[ngo] (us) at (5,1.5) {آمریکا\\تحریم/مشوق};
-\node[ngo] (china) at (5,0) {چین + روسیه\\وتو/حمایت؟};
-\node[ngo] (turkey) at (5,-1.5) {ترکیه + عربستان\\همسایگان};
+\node[ngo] (us) at (5,1.5) {\rl{آمریکا}\\\rl{تحریم/مشوق}};
+\node[ngo] (china) at (5,0) {\rl{چین + روسیه}\\\rl{وتو/حمایت؟}};
+\node[ngo] (turkey) at (5,-1.5) {\rl{ترکیه + عربستان}\\\rl{همسایگان}};
 
 % مالی (پایین-راست)
-\node[finance] (wb) at (3,-3) {\lr{WB/IMF}\\بازسازی};
-\node[finance] (fund) at (0,-3.5) {صندوق امانی\\بازسازی ایران};
+\node[finance] (wb) at (3,-3) {\lr{WB/IMF}\\\rl{بازسازی}};
+\node[finance] (fund) at (0,-3.5) {\rl{صندوق امانی}\\\rl{بازسازی ایران}};
 
 % ایرانی (پایین-چپ)
-\node[iranian] (const) at (-3,-3) {مجلس مؤسسان\\ایران};
-\node[iranian] (trc) at (-1.5,-2.3) {کمیسیون حقیقت\\ایران};
-\node[iranian] (civil) at (1.5,-2.3) {جامعهٔ مدنی\\ایران};
+\node[iranian] (const) at (-3,-3) {\rl{مجلس مؤسسان}\\\rl{ایران}};
+\node[iranian] (trc) at (-1.5,-2.3) {\rl{کمیسیون حقیقت}\\\rl{ایران}};
+\node[iranian] (civil) at (1.5,-2.3) {\rl{جامعهٔ مدنی}\\\rl{ایران}};
 
 % NGOها (بالا-راست)
-\node[ngo] (hrw) at (4.5,3) {\lr{HRW/AI}\\حقوق بشر};
-\node[ngo] (ictj) at (3,2.3) {\lr{ICTJ}\\عدالت انتقالی};
+\node[ngo] (hrw) at (4.5,3) {\lr{HRW/AI}\\\rl{حقوق بشر}};
+\node[ngo] (ictj) at (3,2.3) {\lr{ICTJ}\\\rl{عدالت انتقالی}};
 
 % اتصالات قوی
 \draw[stronglink] (iran) -- (srsg);
@@ -366,13 +367,14 @@
 \draw[link] (const) -- (eu);
 
 % راهنما
-\node[font=\tiny, MainBlue] at (-5.5,3.5) {$\blacksquare$ سازمان ملل};
-\node[font=\tiny, MainGreen] at (-5.5,3) {$\blacksquare$ منطقه‌ای};
-\node[font=\tiny, MainOrange] at (-5.5,2.5) {$\blacksquare$ دولت‌ها/\lr{NGO}};
-\node[font=\tiny, MainRed] at (-5.5,2) {$\blacksquare$ ایرانی};
-\node[font=\tiny, MainYellow!80!black] at (-5.5,1.5) {$\blacksquare$ مالی};
+\node[font=\tiny, MainBlue, anchor=west] at (-6.5,3.5) {\rl{$\blacksquare$ سازمان ملل}};
+\node[font=\tiny, MainGreen, anchor=west] at (-6.5,3) {\rl{$\blacksquare$ منطقه‌ای}};
+\node[font=\tiny, MainOrange, anchor=west] at (-6.5,2.5) {\rl{$\blacksquare$ دولت‌ها/\lr{NGO}}};
+\node[font=\tiny, MainRed, anchor=west] at (-6.5,2) {\rl{$\blacksquare$ ایرانی}};
+\node[font=\tiny, MainYellow!80!black, anchor=west] at (-6.5,1.5) {\rl{$\blacksquare$ مالی}};
 
 \end{tikzpicture}
+\end{LTR}
 \caption{شبکهٔ نهادهای کلیدی مرتبط با نظارت بر گذار ایران}
 \label{fig:app-org-network}
 \end{figure}

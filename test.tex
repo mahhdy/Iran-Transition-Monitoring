@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xepersian}
+\settextfont[Scale=1.1]{XB Zar}
+\setdigitfont[Scale=1.1]{XB Zar}
+
+% ── تعریف‌ها ──
+\newcommand{\N}[1]{\mbox{\LRE{#1}}}
+\newcommand{\pnum}[1]{\LRE{#1}}
+\newcommand{\ptho}[2]{\LRE{#1{٬}#2}}
+\newcommand{\pthom}[3]{\LRE{#1{٬}#2{٬}#3}}
+\newcommand{\Nrange}[2]{\mbox{\LRE{#1–#2}}}
+\newcommand{\Nplus}[1]{\mbox{\LRE{#1+}}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\section*{تست ۱: مقایسه‌ی روش‌ها}
+
+\begin{tabular}{r r r}
+\toprule
+\textbf{روش} & \textbf{سورس} & \textbf{خروجی} \\
+\midrule
+بدون هیچ دستوری & ۱۵۰٬۰۰۰ & ← آیا معکوس است؟ \\
+\verb|\N{}| & \verb|\N{۱۵۰٬۰۰۰}| & \N{۱۵۰٬۰۰۰} \\
+\verb|\ptho{}{}| & \verb|\ptho{۱۵۰}{۰۰۰}| & \ptho{۱۵۰}{۰۰۰} \\
+\verb|\Nplus{}| & \verb|\Nplus{۱۵۰٬۰۰۰}| & \Nplus{۱۵۰٬۰۰۰} \\
+\verb|\Nrange{}{}| & \verb|\Nrange{۳٬۰۰۰}{۵٬۰۰۰}| & \Nrange{۳٬۰۰۰}{۵٬۰۰۰} \\
+\bottomrule
+\end{tabular}
+
+\section*{تست ۲: در جدول واقعی}
+
+\begin{tabularx}{\textwidth}{L{2cm} X L{4cm}}
+\toprule
+\textbf{بُعد} & \textbf{توضیح} & \textbf{مقایسه} \\
+\midrule
+نظامی &
+\Nplus{۱۵۰٬۰۰۰} نیروی فعال، موشک‌های
+بالستیک، نیروی دریایی &
+بزرگ‌تر از ارتش بسیاری کشورها \\
+\midrule
+اقتصادی &
+کنترل تخمینی \Nrange{۲۰}{۴۰}\٪ اقتصاد ایران &
+شبیه اقتصاد مصر یا پاکستان \\
+\bottomrule
+\end{tabularx}
+
+\section*{تست ۳: اعداد مختلف}
+
+\begin{itemize}
+  \item ساده: ۱۵۰ ← باید درست باشد
+  \item هزار: \N{۲٬۰۰۰} ← باید ۲٬۰۰۰ باشد
+  \item میلیون: \N{۱٬۵۰۰٬۰۰۰} ← باید ۱٬۵۰۰٬۰۰۰ باشد
+  \item با ptho: \ptho{۲}{۰۰۰} ← باید ۲٬۰۰۰ باشد
+  \item با pthom: \pthom{۱}{۵۰۰}{۰۰۰} ← باید ۱٬۵۰۰٬۰۰۰ باشد
+  \item بازه: \Nrange{۳٬۰۰۰}{۵٬۰۰۰} نفر
+  \item بازه + ptho: \Nrange{\ptho{۳}{۰۰۰}}{\ptho{۵}{۰۰۰}} نفر
+  \item ارز: \N{\$۵۰۰M}
+  \item بیش از \Nplus{۵۰۰٬۰۰۰} کشته
+\end{itemize}
+
+\end{document}

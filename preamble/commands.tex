@@ -263,8 +263,32 @@
 	\end{center}
 }
 
-% --- فرمت اعداد ---
-\newcommand{\N}[1]{\mbox{\rl{#1}}}
+% ═══════════════════════════════════════════════════════════════
+%  PERSIAN NUMBER FORMATTERS — Final Version
+% ═══════════════════════════════════════════════════════════════
+
+% ── خط تیره‌ی امن (en-dash از فونت لاتین) ──
+\newcommand{\ndsh}{{\lr{–}}}
+
+% ── روش اصلی: یکپارچه ──
+\renewcommand{\N}[1]{\mbox{\LRE{#1}}}
+
+% ── بازه ──
+\newcommand{\Nrange}[2]{\mbox{\LRE{#1{\lr{–}}#2}}}
+
+% ── عدد با + ──
+\newcommand{\Nplus}[1]{\mbox{\LRE{#1+}}}
+
+% ── ارز ──
+\newcommand{\Ncurr}[3]{\mbox{\LRE{#1#2#3}}}
+
+% ── روش دوپاره (کمکی) ──
+\newcommand{\pnum}[1]{\LRE{#1}}
+\newcommand{\pdec}[2]{\LRE{#1{٫}#2}}
+\newcommand{\ptho}[2]{\LRE{#1{٬}#2}}
+\newcommand{\pthom}[3]{\LRE{#1{٬}#2{٬}#3}}
+\newcommand{\pthob}[4]{\LRE{#1{٬}#2{٬}#3{٬}#4}}
+% ═══════════════════════════════════════════════════════════════
 
 % --- پایان فصل ---
 \newcommand{\chapterend}{%

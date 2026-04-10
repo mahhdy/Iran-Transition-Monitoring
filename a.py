@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""
-fix_persian_numbers.py — Persian Number Formatter for XePersian LaTeX Books
-===========================================================================
 
-Fixes two classes of problems in RTL Persian documents:
-  1. Thousands-separator characters  (ASCII comma, Arabic comma, etc.)
-     between digits  →  replaced with  ٬  (U+066C, Persian thousands sep)
-  2. Complex numeric expressions (ranges, additions, currency, large
-     numbers with separators) that the bidi engine can reverse or split
-     →  wrapped in  \N{…}  so they stay as one RTL block.
+# fix_persian_numbers.py — Persian Number Formatter for XePersian LaTeX Books
+# ===========================================================================
 
-Safety:
-  • Never touches TikZ coordinates, \lr{…} blocks, LaTeX internal
-    assignments, file paths, label/ref keys, or comment lines.
-  • Idempotent — running the script twice produces no extra changes.
-  • Creates timestamped backups before modifying any file.
+# Fixes two classes of problems in RTL Persian documents:
+#   1. Thousands-separator characters  (ASCII comma, Arabic comma, etc.)
+#      between digits  →  replaced with  ٬  (U+066C, Persian thousands sep)
+#   2. Complex numeric expressions (ranges, additions, currency, large
+#      numbers with separators) that the bidi engine can reverse or split
+#      →  wrapped in  \N{…}  so they stay as one RTL block.
 
-Usage:
-    python fix_persian_numbers.py                     # process whole project
-    python fix_persian_numbers.py --dry-run            # preview only
-    python fix_persian_numbers.py --dir chapters       # one sub-folder
-    python fix_persian_numbers.py --file chapters/ch03-approaches.tex
-"""
+# Safety:
+#   • Never touches TikZ coordinates, \lr{…} blocks, LaTeX internal
+#     assignments, file paths, label/ref keys, or comment lines.
+#   • Idempotent — running the script twice produces no extra changes.
+#   • Creates timestamped backups before modifying any file.
+
+# Usage:
+#     python fix_persian_numbers.py                     # process whole project
+#     python fix_persian_numbers.py --dry-run            # preview only
+#     python fix_persian_numbers.py --dir chapters       # one sub-folder
+#     python fix_persian_numbers.py --file chapters/ch03-approaches.tex
+# 
 
 import argparse
 import os
@@ -224,16 +224,16 @@ def fix_separators(text: str, zones: list[tuple[int, int]]) -> str:
 # ════════════════════════════════════════════════════════════════════
 
 def wrap_numbers(text: str, zones: list[tuple[int, int]]) -> str:
-    """
-    Wrap numeric expressions that need RTL protection with \N{…}.
-    
-    Targets (in order of priority):
-      A.  Currency:      \$500M  or  \$۵۰۰M  etc.
-      B.  Large numbers: ۵۰۰٬۰۰۰  (number with ٬ separator)
-      C.  Ranges:        ۳٬۰۰۰–۵٬۰۰۰  or  ۵۰۰–۲٬۰۰۰
-      D.  Plus/suffix:   ۱۰٬۰۰۰+  or  ۴۰۰+
-      E.  Simple thousands with separator: ۲٬۰۰۰
-    """
+    # """
+    #     Wrap numeric expressions that need RTL protection with \N{…}.
+        
+    #     Targets (in order of priority):
+    #     A.  Currency:      \$500M  or  \$۵۰۰M  etc.
+    #     B.  Large numbers: ۵۰۰٬۰۰۰  (number with ٬ separator)
+    #     C.  Ranges:        ۳٬۰۰۰–۵٬۰۰۰  or  ۵۰۰–۲٬۰۰۰
+    #     D.  Plus/suffix:   ۱۰٬۰۰۰+  or  ۴۰۰+
+    #     E.  Simple thousands with separator: ۲٬۰۰۰
+    # """
     # Build comprehensive pattern
     # --- sub-patterns ---
     num_with_sep = f'{D}{{1,3}}(?:{PERSIAN_SEP}{D}{{3}})+'
@@ -473,11 +473,13 @@ def find_tex_files(root: Path) -> list[Path]:
 
 def check_preamble_command(root: Path) -> list[str]:
     """
-    Check if \\N command is defined somewhere in the preamble files.
-    If not, suggest adding it.
+    Check if \\N command is defined correctly in the preamble files.
+    Must use \\LRE (not \\rl) to prevent digit reversal.
     """
     messages = []
     found = False
+    uses_rl = False
+    found_file = None
     preamble_dir = root / "preamble"
 
     search_dirs = [preamble_dir, root]
@@ -487,27 +489,89 @@ def check_preamble_command(root: Path) -> list[str]:
         for f in d.glob("*.tex"):
             try:
                 content = f.read_text(encoding='utf-8')
-                if r'\newcommand{\N}' in content or r'\providecommand{\N}' in content:
+
+                # Check for ANY definition of \N
+                has_newcommand = r'\newcommand{\N}' in content
+                has_providecommand = r'\providecommand{\N}' in content
+                has_renewcommand = r'\renewcommand{\N}' in content
+
+                if has_newcommand or has_providecommand or has_renewcommand:
                     found = True
-                    messages.append(f"  ✓ \\N command found in {f}")
+                    found_file = f
+
+                    # Check if it uses the CORRECT definition (\LRE)
+                    if r'\LRE' in content and r'\N' in content:
+                        messages.append(f"  ✅ \\N command found in {f}")
+                        messages.append(f"     Definition uses \\LRE — correct!")
+
+                    # Check if it uses the OLD broken definition (\rl)
+                    elif r'\rl' in content and r'\mbox' in content:
+                        uses_rl = True
+                        messages.append(f"  ⚠️  \\N command found in {f}")
+                        messages.append(f"     BUT uses \\rl — THIS REVERSES DIGITS!")
+
+                    # Check for \beginL primitive fallback
+                    elif r'\beginL' in content and r'\N' in content:
+                        messages.append(f"  ✅ \\N command found in {f}")
+                        messages.append(f"     Definition uses \\beginL primitive — correct!")
+
+                    # Unknown definition
+                    else:
+                        messages.append(f"  ⚠️  \\N command found in {f}")
+                        messages.append(f"     Could not verify definition — please check manually")
+
                     break
-            except Exception:
-                pass
+            except Exception as e:
+                messages.append(f"  ❌ Error reading {f}: {e}")
         if found:
             break
 
+    # ── Case 1: Found but uses broken \rl definition ──
+    if found and uses_rl:
+        messages.append("")
+        messages.append("  " + "─" * 55)
+        messages.append("  🔧 ACTION REQUIRED: Fix \\N definition in")
+        messages.append(f"     {found_file}")
+        messages.append("")
+        messages.append("     Replace this BROKEN definition:")
+        messages.append("")
+        messages.append("       % ❌ BROKEN — \\rl reverses digit order")
+        messages.append("       \\newcommand{\\N}[1]{\\mbox{\\rl{#1}}}")
+        messages.append("")
+        messages.append("     With this CORRECT definition:")
+        messages.append("")
+        messages.append("       % ✅ FIXED — \\LRE keeps digits LTR, font stays Persian")
+        messages.append("       \\renewcommand{\\N}[1]{\\mbox{\\LRE{#1}}}")
+        messages.append("")
+        messages.append("     Or if \\LRE gives errors, use the XeTeX primitive:")
+        messages.append("")
+        messages.append("       \\renewcommand{\\N}[1]{\\mbox{\\beginL #1\\endL}}")
+        messages.append("  " + "─" * 55)
+        messages.append("")
+
+    # ── Case 2: Not found at all ──
     if not found:
         messages.append("")
-        messages.append("  ⚠️  \\N command NOT FOUND in preamble!")
+        messages.append("  " + "─" * 55)
+        messages.append("  ❌ \\N command NOT FOUND in preamble!")
+        messages.append("")
         messages.append("     Add this to your preamble/commands.tex:")
         messages.append("")
-        messages.append("     % --- Persian Number Formatter ---")
-        messages.append("     % Prevents bidi reversal of complex numeric expressions")
-        messages.append("     \\providecommand{\\N}[1]{\\mbox{\\rl{#1}}}")
+        messages.append("     % ── Persian Number Formatter ──────────────────────")
+        messages.append("     % Prevents bidi engine from reversing digit order")
+        messages.append("     % in complex numbers (ranges, thousands, currency)")
+        messages.append("     %")
+        messages.append("     %  Usage:  \\N{۳٬۰۰۰–۵٬۰۰۰}   \\N{۱۵۰٬۰۰۰+}")
+        messages.append("     %")
+        messages.append("     \\newcommand{\\N}[1]{\\mbox{\\LRE{#1}}}")
+        messages.append("     % ─────────────────────────────────────────────────")
+        messages.append("")
+        messages.append("     Fallback (if \\LRE is unavailable):")
+        messages.append("     \\newcommand{\\N}[1]{\\mbox{\\beginL #1\\endL}}")
+        messages.append("  " + "─" * 55)
         messages.append("")
 
     return messages
-
 
 # ════════════════════════════════════════════════════════════════════
 # CLI ENTRY POINT
@@ -518,12 +582,12 @@ def main():
         description="Fix Persian number formatting in XePersian LaTeX files",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Examples:
-  python fix_persian_numbers.py                  # process entire project
-  python fix_persian_numbers.py --dry-run        # preview changes only
-  python fix_persian_numbers.py --dir chapters   # one directory
-  python fix_persian_numbers.py --file ch03.tex  # one file
-  python fix_persian_numbers.py --no-backup      # skip backups
+        Examples:
+        python fix_persian_numbers.py                  # process entire project
+        python fix_persian_numbers.py --dry-run        # preview changes only
+        python fix_persian_numbers.py --dir chapters   # one directory
+        python fix_persian_numbers.py --file ch03.tex  # one file
+        python fix_persian_numbers.py --no-backup      # skip backups
         """
     )
     parser.add_argument(
